@@ -1,0 +1,118 @@
+﻿Internal Helpdesk Management System
+This documentation provides a comprehensive record of the application's purpose, design, development, and deployment for the Internal Helpdesk CRM. It ensures that business requirements are clearly defined and aligned with the system's functionality. The documentation serves as a blueprint for development, supports user training, and facilitates troubleshooting and maintenance.
+________________
+
+
+1. Project Overview
+This Salesforce CRM project is a centralized solution for an organization's internal IT helpdesk. It addresses the inefficiencies of relying on emails and verbal requests by providing a structured system for managing support tickets. The key features include a custom object for ticket management, process automation for ticket routing and prioritization, and reporting dashboards for performance tracking.
+________________
+
+
+2. Objectives
+The main goals of building this CRM are to streamline the IT support process and enhance business value. It aims to improve customer management by providing a transparent and efficient channel for employees to submit and track their requests. The system reduces ticket resolution times, improves communication, and provides data-driven insights to help the IT department operate more effectively.
+________________
+
+
+3. Phase 1: Problem Understanding & Industry Analysis
+* Requirement Gathering:
+
+   * Employees need to easily submit support requests.
+
+   * IT agents need a clear, prioritized list of tickets to work on.
+
+   * Management requires reports on ticket volume, resolution times, and common issues.
+
+      * Stakeholder Analysis:
+ The primary stakeholders are employees (the end-users), IT agents (the system users), and management (who need the reports and dashboards).
+
+      * Business Process Mapping:
+ Previously, issues were handled via emails or phone calls. The new CRM process ensures structured ticket creation, assignment, and resolution within Salesforce.
+
+________________
+
+
+4. Phase 2: Org Setup & Configuration
+         * Dev Org Setup:
+ A new Salesforce Developer Org was created specifically for this project, providing a dedicated environment for development and testing.
+
+         * User Setup & Licenses:
+ Custom user profiles were created to differentiate access for IT agents and employees. IT agents have full access to ticket management, while employees only have the ability to create and view their own tickets.
+
+________________
+
+
+5. Phase 3: Data Modeling & Relationships
+            * Standard & Custom Objects:
+ A custom object named Support_Ticket__c was created to serve as the central hub for all helpdesk requests.
+
+            * Fields:
+ Key fields include Subject, Description, Status (Picklist), Priority (Picklist), and Assigned_To__c (Lookup to User).
+
+            * Page Layouts:
+ Two distinct page layouts were created:
+
+               * Employee View: Simplified for easy ticket creation.
+
+               * IT Agent View: Includes detailed fields like resolution notes.
+
+________________
+
+
+6. Phase 4: Process Automation (Admin)
+                  * Validation Rules:
+ A validation rule ensures tickets cannot be created without a description.
+
+                  * Flow Builder:
+ A Record-Triggered Flow automatically sets the Priority of a new ticket to "High" if the subject line contains the word Urgent.
+
+________________
+
+
+7. Phase 6: User Interface Development
+                     * Lightning App Builder:
+ A custom Lightning App, IT Helpdesk, was created to consolidate all relevant components like the support ticket tab and dashboards.
+
+                     * Record Pages:
+ The custom record page for the Support_Ticket__c object dynamically displays fields based on the user's profile, enhancing the user experience.
+
+________________
+
+
+8. Phase 9: Reporting, Dashboards & Security Review
+                        * Reports & Dashboards:
+ A report shows open tickets grouped by status, while a dashboard visualizes ticket volume and priority. These tools provide real-time analytics for management.
+
+                        * Profiles & Field-Level Security:
+ Employees can only view fields relevant to them, while IT agents have full access. This ensures proper data security and confidentiality.
+
+________________
+
+
+9. Phase 10: Quality Assurance Testing
+                           * Test Case 1: Validation Rule
+
+                              * Scenario: Attempt to create a ticket without a description.
+
+                              * Expected Result: An error message prevents saving the record.
+
+                              * Actual Result: Validation works as expected.
+
+                                 * Test Case 2: Record-Triggered Flow
+
+                                    * Scenario: Create a ticket with “Urgent” in the subject.
+
+                                    * Expected Result: Priority is automatically set to High.
+
+                                    * Actual Result: Flow executes successfully.
+
+________________
+
+
+10. Conclusion
+The Internal Helpdesk CRM project successfully transformed a manual, inefficient process into a streamlined, automated system. The key features, including a custom object, process automation, and reporting, meet the project's objectives by improving communication, enhancing efficiency, and providing valuable data insights.
+Future Enhancements
+                                       * Email-to-Case: Allow employees to create tickets by sending an email.
+
+                                       * Chatbot Integration: Use a chatbot to assist employees with common issues.
+
+                                       * Knowledge Base: Provide self-service solutions to reduce ticket volume.
